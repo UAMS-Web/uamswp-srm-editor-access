@@ -1,5 +1,3 @@
-Written against v1.1.1.
-
 - [An Editor does not see the redirects screen](#an-editor-does-not-see-the-redirects-screen)
 - [An Author or Contributor cannot manage redirects](#an-author-or-contributor-cannot-manage-redirects)
 - [The Redirect to field suggests no posts or pages for an Editor](#the-redirect-to-field-suggests-no-posts-or-pages-for-an-editor)

@@ -1,5 +1,3 @@
-Written against v1.1.1.
-
 The plugin changes one thing: the capability that UAMSWP Safe Redirect Manager requires before a user can manage redirects. It has no settings screen and stores nothing.
 
 ## The filter
