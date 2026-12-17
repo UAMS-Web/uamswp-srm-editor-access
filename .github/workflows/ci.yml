@@ -49,6 +49,8 @@ jobs:
       # The repository is public, so a tracked file that looks like a secret or personal data
       # (wp-config.php, a database dump, a spreadsheet, .env, a key) fails the run.
       guard: true
+      # The WordPressCS security sniffs, run as `composer test:phpcs` (the job's default command).
+      phpcs: true
 
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call.
   ci:
