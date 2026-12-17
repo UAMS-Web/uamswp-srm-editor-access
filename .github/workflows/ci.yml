@@ -46,6 +46,9 @@ jobs:
       # The suite is the Unit process only, so `composer test` (which needs a JUnit report and a
       # skip baseline) is not used.
       pest-command: composer test:unit
+      # The repository is public, so a tracked file that looks like a secret or personal data
+      # (wp-config.php, a database dump, a spreadsheet, .env, a key) fails the run.
+      guard: true
 
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call.
   ci:
