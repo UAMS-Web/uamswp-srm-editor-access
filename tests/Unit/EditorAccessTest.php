@@ -38,14 +38,15 @@ function runPluginFile(bool $withAbspath): array
         .'require '.var_export(PLUGIN_FILE, true).';'
         .'echo "AFTER;";';
 
-    $process = proc_open([PHP_BINARY, '-r', $script], [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
+    $process = proc_open([PHP_BINARY, '-r', $script], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
 
     if ($process === false) {
         throw new RuntimeException('Could not start a PHP process.');
     }
 
-    $output = (string) stream_get_contents($pipes[1]);
+    $output = stream_get_contents($pipes[1]).stream_get_contents($pipes[2]);
     fclose($pipes[1]);
+    fclose($pipes[2]);
 
     return [$output, proc_close($process)];
 }
