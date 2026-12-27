@@ -24,7 +24,12 @@ const PLUGIN_FILE = __DIR__.'/../../uamswp-srm-editor-access.php';
  * prints after the file returns, so the output says whether the guard stopped the
  * file and whether the registration ran.
  *
- * @return array{string, int} The child's standard output and exit status.
+ * The child starts from an argument list, with no shell: on Windows `escapeshellarg()` replaces
+ * each double quote in the script with a space.
+ *
+ * @return array{string, int} The child's output, standard error included, and exit status.
+ *
+ * @throws RuntimeException When the process could not be started.
  */
 function runPluginFile(bool $withAbspath): array
 {
@@ -33,9 +38,16 @@ function runPluginFile(bool $withAbspath): array
         .'require '.var_export(PLUGIN_FILE, true).';'
         .'echo "AFTER;";';
 
-    exec(escapeshellarg(PHP_BINARY).' -r '.escapeshellarg($script).' 2>&1', $lines, $status);
+    $process = proc_open([PHP_BINARY, '-r', $script], [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes);
 
-    return [implode("\n", $lines), $status];
+    if ($process === false) {
+        throw new RuntimeException('Could not start a PHP process.');
+    }
+
+    $output = (string) stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+
+    return [$output, proc_close($process)];
 }
 
 it('registers the capability filter', function (): void {
